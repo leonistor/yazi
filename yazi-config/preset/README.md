@@ -3,14 +3,14 @@
 > [!IMPORTANT]
 > If you're using a stable release of Yazi instead of the newest nightly build, make sure you're checking these files out from [the `shipped` tag][shipped], not the newest `main` branch.
 
-This directory contains the default configuration files for Yazi:
+This folder contains the default configuration files for Yazi:
 
 - [`yazi-default.toml`][yazi-default]: General configuration
 - [`keymap-default.toml`][keymap-default]: Keybindings configuration
 - [`theme-dark.toml`][theme-dark]: Dark color scheme (loaded when your terminal is in dark mode)
 - [`theme-light.toml`][theme-light]: Light color scheme (loaded when your terminal is in light mode)
 
-These files are already included with Yazi when you install the release, so you don't need to manually download or copy them to your Yazi configuration directory.
+These files are already included with Yazi when you install the release, so you don't need to manually download or copy them to your Yazi configuration folder.
 
 However, if you want to customize certain configurations:
 

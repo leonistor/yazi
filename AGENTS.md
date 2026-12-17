@@ -74,3 +74,13 @@ stylua --color always --check .
 
 - Use `cargo check` instead of `cargo build` unless artifacts are needed. Do not use `--release` unless requested; use `scripts/build.sh <target>` for release or cross-target packaging.
 - Run relevant existing tests when needed, then inspect `git diff` and verify that only intended files changed.
+
+## Vocabulary
+
+The naming standard is `vocabulary.json`; the table below is generated from it by
+`vocab table --write AGENTS.md` and checked by `vocab table --check AGENTS.md`. Kept OS terms and
+Rust identifiers are the allow entries in the config.
+
+| canonical | means | retires | notes |
+| --- | --- | --- | --- |
+| **folder** | a directory as Yazi presents and manipulates it: the entries of a path in the listing (Folder), the mgr, the tab and the Lua API | *directory* | standard OS phrases and Rust identifiers keep directory through allow entries; CHANGELOG is a record |

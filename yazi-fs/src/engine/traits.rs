@@ -118,8 +118,8 @@ pub trait Engine: Sized + AsUrl {
 	fn lstat(&self) -> impl Future<Output = io::Result<Stat>>;
 
 	/// Moves from `from`, reporting byte increments through the returned transit.
-	/// Renaming an entry reports its size, excluding directory contents and preserved link targets.
-	/// Directory moves must report errors before emitting any progress.
+	/// Renaming an entry reports its size, excluding folder contents and preserved link targets.
+	/// Folder moves must report errors before emitting any progress.
 	fn move_from(
 		&self,
 		_from: Url<'_>,
@@ -147,7 +147,7 @@ pub trait Engine: Sized + AsUrl {
 
 	/// Selects a destination for copying or moving.
 	///
-	/// Without `force`, reserves a unique file or directory. With `force`, returns
+	/// Without `force`, reserves a unique file or folder. With `force`, returns
 	/// the destination without modifying existing entries. Providers may allocate
 	/// backing storage.
 	///

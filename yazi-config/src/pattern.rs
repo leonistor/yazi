@@ -75,7 +75,7 @@ impl FromStr for Pattern {
 		let (scheme, skip) = PatternScheme::parse(a)?;
 		let b = &a[skip..];
 
-		// Trim the ending slash which indicates a directory
+		// Trim the ending slash which indicates a folder
 		let c = b.trim_end_matches('/');
 
 		// Check whether it's a filename pattern or a full path pattern

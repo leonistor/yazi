@@ -80,7 +80,7 @@ impl BulkCreate {
 				engine::create_dir_all(parent).await.ok();
 				engine::create_file_new(&dst).await.map(drop)
 			} else {
-				Err(io::Error::other("No parent directory"))
+				Err(io::Error::other("No parent folder"))
 			};
 
 			if let Err(e) = result {

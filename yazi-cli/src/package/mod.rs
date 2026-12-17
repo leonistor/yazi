@@ -6,7 +6,7 @@ use yazi_fs::Xdg;
 pub(super) fn init() -> anyhow::Result<()> {
 	let packages_dir = Xdg::asset_dir().join("packages");
 	std::fs::create_dir_all(&packages_dir)
-		.with_context(|| format!("failed to create packages directory: {packages_dir:?}"))?;
+		.with_context(|| format!("failed to create packages folder: {packages_dir:?}"))?;
 
 	let config_dir = Xdg::config_dir();
 	std::fs::create_dir_all(config_dir)

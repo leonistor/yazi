@@ -30,7 +30,7 @@ impl Sftp<'_> {
 		let to = Self::resolve_entry(&op, to).await?;
 		let attrs = ok_or_not_found!(op.lstat(&to).await, return Err(failure.into()));
 		if StatMode::try_from(&attrs)?.0.is_dir() {
-			return Err(io::Error::new(ErrorKind::IsADirectory, "Cannot overwrite a directory"));
+			return Err(io::Error::new(ErrorKind::IsADirectory, "Cannot overwrite a folder"));
 		}
 
 		let from = if let Some(p) = resolved { p } else { Self::resolve_entry(&op, self.path).await? };

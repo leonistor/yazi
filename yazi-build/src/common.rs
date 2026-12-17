@@ -11,7 +11,7 @@ pub(super) fn cargo_bin_dir() -> Result<PathBuf> {
 	if let Some(home) = cargo_home_dir() {
 		return Ok(home.join("bin"));
 	}
-	bail!("failed to determine the Cargo bin directory")
+	bail!("failed to determine the Cargo bin folder")
 }
 
 fn cargo_home_dir() -> Option<PathBuf> {

@@ -68,7 +68,7 @@ impl<'a> Completer<'a> {
 			CmpKey::DirectoryWithUsers(parent) => return Self::users(prefix, parent).await,
 		};
 
-		// The filesystem root is itself a directory candidate.
+		// The filesystem root is itself a folder candidate.
 		if parent.loc() == "/" && prefix.len() == 0 {
 			cands.push(CmpItem {
 				name:   Default::default(),

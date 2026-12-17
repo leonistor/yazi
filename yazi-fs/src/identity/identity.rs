@@ -10,7 +10,7 @@ pub struct Identity;
 impl Identity {
 	/// Compares the final entries without following a symlink at the end of either path.
 	///
-	/// - If `b` is a symlink to directory `a`, `a/foo` and `b/foo` are the same entry,
+	/// - If `b` is a symlink to folder `a`, `a/foo` and `b/foo` are the same entry,
 	///   even if `foo` itself is a dangling symlink.
 	/// - If `a/alias` is a symlink to `a/foo`, `a/alias` and `a/foo` are different entries.
 	/// - If `a/bar` is a hard link to `a/foo`, they are different entries on Unix and Windows.
@@ -43,7 +43,7 @@ impl Identity {
 				Self::same_parent(a_p, b_p)?
 					&& (a_n == b_n || Casefold::final_name(a)? == Casefold::final_name(b)?),
 			),
-			// Neither `.` nor `/` has a filename. After `cd /`, they refer to the same directory.
+			// Neither `.` nor `/` has a filename. After `cd /`, they refer to the same folder.
 			(None, None) => Ok(canonicalize(a)? == canonicalize(b)?),
 			_ => Ok(false),
 		}

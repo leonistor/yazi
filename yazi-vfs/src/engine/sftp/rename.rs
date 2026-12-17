@@ -23,7 +23,7 @@ impl Sftp<'_> {
 		if from == to {
 			return Ok(());
 		} else if StatMode::try_from(&attrs)?.0.is_dir() {
-			return Err(io::Error::new(ErrorKind::IsADirectory, "Cannot overwrite a directory"));
+			return Err(io::Error::new(ErrorKind::IsADirectory, "Cannot overwrite a folder"));
 		}
 
 		let backup = Self::backup_entry(op, &to).await?;

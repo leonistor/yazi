@@ -61,7 +61,7 @@ impl Scheduler {
 		let handle = self.add(&mut r#in, |t| t.handle.clone());
 
 		if r#in.to.try_starts_with(&r#in.from).unwrap_or(false) && !r#in.to.covariant(&r#in.from) {
-			self.ops.out(r#in.id, FileOutMove::from(anyhow!("Cannot move directory into itself")));
+			self.ops.out(r#in.id, FileOutMove::from(anyhow!("Cannot move folder into itself")));
 		} else {
 			self.file.submit(r#in, LOW);
 		}
@@ -73,7 +73,7 @@ impl Scheduler {
 		let handle = self.add(&mut r#in, |t| t.handle.clone());
 
 		if r#in.to.try_starts_with(&r#in.from).unwrap_or(false) && !r#in.to.covariant(&r#in.from) {
-			self.ops.out(r#in.id, FileOutCopy::from(anyhow!("Cannot copy directory into itself")));
+			self.ops.out(r#in.id, FileOutCopy::from(anyhow!("Cannot copy folder into itself")));
 		} else {
 			self.file.submit(r#in, LOW);
 		}
@@ -99,7 +99,7 @@ impl Scheduler {
 		if r#in.to.try_starts_with(&r#in.from).unwrap_or(false) && !r#in.to.covariant(&r#in.from) {
 			return self
 				.ops
-				.out(r#in.id, FileOutHardlink::from(anyhow!("Cannot hardlink directory into itself")));
+				.out(r#in.id, FileOutHardlink::from(anyhow!("Cannot hardlink folder into itself")));
 		}
 
 		self.file.submit(r#in, LOW);

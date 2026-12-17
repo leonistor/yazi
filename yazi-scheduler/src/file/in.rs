@@ -326,7 +326,7 @@ impl FileInHardlink {
 	pub(super) async fn prepare_dir(&mut self) -> io::Result<()> {
 		let stat = self.init().await?;
 		if self.traversable(stat) {
-			// Only prepare for directories, as hardlinking requires a non-existent target file.
+			// Only prepare for folders, as hardlinking requires a non-existent target file.
 			self.to = engine::prepare(&self.to, &self.from, stat, self.force).await?;
 		}
 		Ok(())

@@ -36,7 +36,7 @@ impl Actor for DisplaceDo {
 			return act!(mgr:reveal, cx, (file.url, CdSource::Displace));
 		}
 
-		// Enter the resolved directory then restore its hover by key
+		// Enter the resolved folder then restore its hover by key
 		let trace = cx.current().trace.as_ref().map(|p| p.to_kind(file.key().kind()));
 		act!(mgr:cd, cx, (file.url, CdSource::Displace))?;
 

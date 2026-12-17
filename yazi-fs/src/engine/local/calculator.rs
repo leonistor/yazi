@@ -102,13 +102,13 @@ impl SizeCalculator {
 			let Ok(dent) = next else { continue };
 			let Ok(ft) = dent.file_type() else { continue };
 
-			// If the entry is not a directory
+			// If the entry is not a folder
 			if !ft.is_dir() {
 				size += dent.metadata().map_or(0, |meta| meta.len());
 				continue;
 			}
 
-			// The entry is a directory, but it may be a reparse point
+			// The entry is a folder, but it may be a reparse point
 			#[cfg(windows)]
 			{
 				let Ok(stat) = dent.metadata().map(|meta| Stat::new(dent.file_name(), meta)) else {
@@ -120,7 +120,7 @@ impl SizeCalculator {
 				}
 			}
 
-			// Now, we can safely assume the entry is a regular directory
+			// Now, we can safely assume the entry is a regular folder
 			buf.push_back(Either::Left(dent.path()));
 		}
 		Some(size)

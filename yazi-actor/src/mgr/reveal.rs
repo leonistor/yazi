@@ -17,7 +17,7 @@ impl Actor for Reveal {
 	fn act(cx: &mut Ctx, form: Self::Form) -> Result<Data> {
 		let Some((trail, key)) = form.target.pair() else { succ!() };
 
-		// Cd to the trail directory
+		// Cd to the trail folder
 		act!(mgr:cd, cx, (trail, form.source))?;
 		let cx = &mut *Checkpoint::new(cx);
 

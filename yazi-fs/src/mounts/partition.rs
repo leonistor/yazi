@@ -14,7 +14,7 @@ pub struct Partition {
 }
 
 impl Partition {
-	// Match mount types that do not update directory mtime on changes,
+	// Match mount types that do not update folder mtime on changes,
 	// and should be refreshed frequently.
 	#[cfg(any(target_os = "linux", target_os = "macos"))]
 	pub(crate) fn timeless(&self) -> bool {

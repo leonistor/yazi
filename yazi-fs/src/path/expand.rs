@@ -128,7 +128,7 @@ mod tests {
 			("test-mount://7z:1//$ABS", "test-mount://7z:3//tmp/downloads"),
 			("test-mount://7z:1:1//$ABS", "test-mount://7z:3:2//tmp/downloads"),
 			("test-scope://aws//$ABS", "test-scope://aws:3:2//tmp/downloads"),
-			// Current directory expanded
+			// Current folder expanded
 			("test-mount://7z:1/$DOT", "test-mount://7z:1/."),
 			("test-mount://7z:1//$DOT", "test-mount://7z//"),
 			("test-mount://7z:1:1/$DOT", "test-mount://7z:1:1/."),

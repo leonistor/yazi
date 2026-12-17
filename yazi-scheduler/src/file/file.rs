@@ -158,7 +158,7 @@ impl File {
 		TasksProxy::update_succeed(id, [&task.to], true);
 		if task.follow && traverse {
 			self.ops.out(id, HookInOutMove::from(task).with_clean());
-			return Ok(false); // Traverse to follow links inside the directory anyway.
+			return Ok(false); // Traverse to follow links inside the folder anyway.
 		}
 
 		let mut first = true;
@@ -185,7 +185,7 @@ impl File {
 			}
 			Err(e) if traverse && e.is_dir_conflict() => {
 				self.ops.out(id, HookInOutMove::from(task).with_clean());
-				Ok(false) // Fall back to traversal for directory conflicts.
+				Ok(false) // Fall back to traversal for folder conflicts.
 			}
 			Err(e) => {
 				advance(0);
@@ -272,7 +272,7 @@ impl File {
 			task,
 			async |task, dir, _| {
 				if !task.force && dir == task.to {
-					return Ok(()); // Non-forced directory is already created by `prepare()`.
+					return Ok(()); // Non-forced folder is already created by `prepare()`.
 				}
 
 				task.create_dir(dir).await?;

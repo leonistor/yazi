@@ -66,7 +66,7 @@ pub(super) trait Traverse {
 			engine::same_file(src, root).await?.is_same()
 		};
 
-		if same { bail!("Cannot copy, move, or hardlink a directory into itself") } else { Ok(()) }
+		if same { bail!("Cannot copy, move, or hardlink a folder into itself") } else { Ok(()) }
 	}
 }
 
@@ -235,13 +235,13 @@ where
 			src.as_cow()
 		};
 
-		err!(true, stat, on_dir(&task, dest.as_url(), stat).await, "Cannot process directory {dest}");
+		err!(true, stat, on_dir(&task, dest.as_url(), stat).await, "Cannot process folder {dest}");
 		ctx!(task, task.guard_recursion(src.as_url(), stat, &mut root_lstat).await)?;
 
-		let mut it = deform!(stat, engine::read_dir(&src).await, "Cannot read directory {src}");
+		let mut it = deform!(stat, engine::read_dir(&src).await, "Cannot read folder {src}");
 		while let Some(dent) = it.next().await.transpose() {
 			let dent =
-				deform!(Stat::from_dummy(&dest, None), dent, break; "Cannot read directory {dest}");
+				deform!(Stat::from_dummy(&dest, None), dent, break; "Cannot read folder {dest}");
 			let from = dent.url();
 			let stat = deform!(
 				Stat::from_dummy(&from, dent.file_type().await.ok()),

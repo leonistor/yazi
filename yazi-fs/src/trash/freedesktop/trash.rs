@@ -22,7 +22,7 @@ impl Trash {
 			return Err(io::Error::new(ErrorKind::InvalidInput, "invalid trash original path"));
 		};
 
-		// Resolve parent links while allowing a missing put-back directory.
+		// Resolve parent links while allowing a missing put-back folder.
 		let original = parent.canonicalize_partial()?.join(original_name);
 		let home = [("XDG_DATA_HOME", "Trash"), ("HOME", ".local/share/Trash")]
 			.into_iter()
@@ -62,7 +62,7 @@ impl Trash {
 			&& let child = parent.join(uid.to_string())
 			&& child.is_dir()
 		{
-			// Cross-mount: use the existing user directory in the shared trash root.
+			// Cross-mount: use the existing user folder in the shared trash root.
 			// /mnt/disk/cat.jpg -> /mnt/disk/.Trash/1000
 			child
 		} else {
@@ -129,7 +129,7 @@ impl Trash {
 		};
 
 		if !entry.file_type()?.is_dir() {
-			return Err(io::Error::new(ErrorKind::InvalidInput, "trash item is not a directory"));
+			return Err(io::Error::new(ErrorKind::InvalidInput, "trash item is not a folder"));
 		}
 
 		fs::read_dir(&entry.backing)?
@@ -147,7 +147,7 @@ impl Trash {
 		}
 
 		if id.has_rel() && !fs::symlink_metadata(&info.backing)?.file_type().is_dir() {
-			return Err(io::Error::new(ErrorKind::InvalidInput, "trash item is not a directory"));
+			return Err(io::Error::new(ErrorKind::InvalidInput, "trash item is not a folder"));
 		}
 
 		let (backing, original) = if id.has_rel() {

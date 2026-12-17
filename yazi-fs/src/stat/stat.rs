@@ -157,7 +157,7 @@ impl Stat {
 	#[inline]
 	pub const fn is_dir_link(self) -> bool { self.kind.contains(StatKind::DIR_LINK) }
 
-	/// Whether this is a directory or a directory link.
+	/// Whether this is a folder or a folder link.
 	#[inline]
 	pub fn is_dir_like(self) -> bool { self.is_dir() || self.is_dir_link() }
 

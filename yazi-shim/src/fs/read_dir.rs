@@ -20,7 +20,7 @@ impl ReadDir {
 
 	pub fn file(&self) -> &File { &self.dir }
 
-	/// Continues reading the same directory handle, retaining entries between calls.
+	/// Continues reading the same folder handle, retaining entries between calls.
 	#[allow(clippy::should_implement_trait)]
 	pub fn next(&mut self) -> io::Result<Option<DirEntry<'_>>> {
 		if self.buffer.is_empty() {

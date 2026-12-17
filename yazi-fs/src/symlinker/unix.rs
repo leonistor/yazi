@@ -20,7 +20,7 @@ impl Symlinker {
 
 		let dest = ok_or_not_found!(fs::symlink_metadata(link), return symlink(original, link));
 		if dest.is_dir() {
-			return Err(io::Error::new(ErrorKind::IsADirectory, "Cannot overwrite a directory"));
+			return Err(io::Error::new(ErrorKind::IsADirectory, "Cannot overwrite a folder"));
 		}
 
 		let target = Self::resolve_target(original, link);

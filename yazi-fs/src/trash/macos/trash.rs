@@ -48,7 +48,7 @@ impl Trash {
 		if let Some(ent) = entry
 			&& !ent.file_type()?.is_dir()
 		{
-			return Err(io::Error::new(ErrorKind::InvalidInput, "trash item is not a directory"));
+			return Err(io::Error::new(ErrorKind::InvalidInput, "trash item is not a folder"));
 		}
 
 		let root = self.root()?;
@@ -91,7 +91,7 @@ impl Trash {
 			return Err(io::Error::new(ErrorKind::InvalidInput, "item is not in the trash"));
 		}
 		if id.has_rel() && !fs::symlink_metadata(id.top())?.file_type().is_dir() {
-			return Err(io::Error::new(ErrorKind::InvalidInput, "trash item is not a directory"));
+			return Err(io::Error::new(ErrorKind::InvalidInput, "trash item is not a folder"));
 		}
 
 		let store = DsStore::parse(&root.join(".DS_Store")).unwrap_or_default();

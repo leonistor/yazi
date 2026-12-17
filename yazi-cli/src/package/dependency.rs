@@ -67,7 +67,7 @@ impl Dependency {
 	pub(super) async fn plugin_files(dir: &Path) -> Result<Vec<String>> {
 		let mut it = tokio::fs::read_dir(dir)
 			.await
-			.with_context(|| format!("failed to read plugin directory `{}`", dir.display()))?;
+			.with_context(|| format!("failed to read plugin folder `{}`", dir.display()))?;
 
 		let mut files: Vec<String> =
 			["LICENSE", "README.md", "main.lua"].into_iter().map(Into::into).collect();

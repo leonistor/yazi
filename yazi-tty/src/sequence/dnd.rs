@@ -87,7 +87,7 @@ impl Display for AbortDrag {
 	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { f.write_str("\x1b]72;t=E;EIO\x1b\\") }
 }
 
-/// Read MIME data, a file, or an entry from an open directory.
+/// Read MIME data, a file, or an entry from an open folder.
 pub enum ReadDrop {
 	Mime(u32),
 	File { idx: u32, mime: u32 },
@@ -118,7 +118,7 @@ impl Display for ReadDrop {
 	}
 }
 
-/// Release a directory handle from an active drop.
+/// Release a folder handle from an active drop.
 pub struct CloseDrop(pub(crate) u32);
 
 impl FromLua for CloseDrop {
@@ -154,7 +154,7 @@ impl Display for PresentDrag<'_> {
 	}
 }
 
-/// Present data for a dragged file, directory, or symlink:
+/// Present data for a dragged file, folder, or symlink:
 /// `OSC 72 ; t=k:x=idx:y=ent:Y=dir:X=kind:m=more ; base64 payload ST`
 pub(crate) struct PresentDragFile<'a> {
 	pub idx:  u32,

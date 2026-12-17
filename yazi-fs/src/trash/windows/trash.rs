@@ -56,7 +56,7 @@ impl Trash {
 
 		let lstat = entry.lstat()?;
 		if !lstat.is_dir() || lstat.is_indirect() {
-			return Err(io::Error::new(ErrorKind::InvalidInput, "trash item is not a directory"));
+			return Err(io::Error::new(ErrorKind::InvalidInput, "trash item is not a folder"));
 		}
 
 		self
@@ -84,7 +84,7 @@ impl Trash {
 		if stat.is_dir() && !stat.is_indirect() {
 			top.resolve(id.rel())?.entry(id.clone(), Some(original))
 		} else {
-			Err(io::Error::new(ErrorKind::InvalidInput, "trash item is not a directory"))
+			Err(io::Error::new(ErrorKind::InvalidInput, "trash item is not a folder"))
 		}
 	}
 

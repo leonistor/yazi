@@ -20,7 +20,7 @@ pub fn unique_dir(mut path: PathBuf) -> io::Result<PathBuf> {
 	};
 
 	let Some(name) = path.file_name().owned() else {
-		return Err(io::Error::new(ErrorKind::InvalidInput, "empty directory name"));
+		return Err(io::Error::new(ErrorKind::InvalidInput, "empty folder name"));
 	};
 
 	let mut buf = OsString::with_capacity(name.len() + 5);
@@ -165,19 +165,19 @@ pub fn create_owned_dir_blocking(p: &Path) -> io::Result<()> {
 
 		DirBuilder::new().mode(0o700).recursive(true).create(p)?;
 
-		// Open and stat the directory.
+		// Open and stat the folder.
 		let dir = OpenOptions::new()
 			.read(true)
 			.custom_flags((OFlags::DIRECTORY | OFlags::NOFOLLOW).bits() as _)
 			.open(p)?;
 		let stat = fs::fstat(&dir)?;
 
-		// Reject directories not owned by the current user.
+		// Reject folders not owned by the current user.
 		let uid = yazi_shim::Uzers::uid();
 		if stat.st_uid != uid {
 			return Err(io::Error::new(
 				ErrorKind::PermissionDenied,
-				format!("directory {p:?} is owned by uid {} but current uid is {uid}", stat.st_uid),
+				format!("folder {p:?} is owned by uid {} but current uid is {uid}", stat.st_uid),
 			));
 		}
 

@@ -20,7 +20,7 @@ pub async fn unique_dir(mut url: UrlBuf) -> io::Result<UrlBuf> {
 	};
 
 	let Some(name) = url.name().owned() else {
-		return Err(io::Error::new(io::ErrorKind::InvalidInput, "empty directory name"));
+		return Err(io::Error::new(io::ErrorKind::InvalidInput, "empty folder name"));
 	};
 
 	let mut buf = StrandBuf::with_capacity(url.loc().kind(), name.len() + 5);

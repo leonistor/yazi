@@ -48,7 +48,7 @@ impl Xdg {
 	fn load_asset_dir() -> PathBuf {
 		#[cfg(windows)]
 		{
-			dirs::cache_dir().map(|p| p.join("yazi")).expect("Failed to get asset directory")
+			dirs::cache_dir().map(|p| p.join("yazi")).expect("Failed to get asset folder")
 		}
 		#[cfg(unix)]
 		{
@@ -57,7 +57,7 @@ impl Xdg {
 				.filter(|p| p.is_absolute())
 				.map(|p| p.join("yazi"))
 				.or_else(|| dirs::home_dir().map(|h| h.join(".cache/yazi")))
-				.expect("Failed to get asset directory")
+				.expect("Failed to get asset folder")
 		}
 	}
 
@@ -104,7 +104,7 @@ impl Xdg {
 
 	fn load_temp_dir() -> PathBuf {
 		let mut p = env::temp_dir();
-		assert!(p.is_absolute(), "Temporary directory path is not absolute");
+		assert!(p.is_absolute(), "Temporary folder path is not absolute");
 
 		p.push(format!("yazi-{}", Uzers::uid_or_zero()));
 		p

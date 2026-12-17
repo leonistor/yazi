@@ -78,7 +78,7 @@ impl Partitions {
 		}
 		#[cfg(not(any(target_os = "linux", target_os = "macos")))]
 		{
-			// For now, assume other targets update directory mtime correctly
+			// For now, assume other targets update folder mtime correctly
 			false
 		}
 	}

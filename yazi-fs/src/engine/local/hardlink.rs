@@ -22,7 +22,7 @@ impl Local<'_> {
 
 		let dest = ok_or_not_found!(fs::symlink_metadata(to), return create(to));
 		if dest.is_dir() {
-			return Err(io::Error::new(ErrorKind::IsADirectory, "Cannot overwrite a directory"));
+			return Err(io::Error::new(ErrorKind::IsADirectory, "Cannot overwrite a folder"));
 		}
 
 		let src = if follow { fs::metadata(from)? } else { fs::symlink_metadata(from)? };
@@ -46,7 +46,7 @@ impl Local<'_> {
 		let dest =
 			ok_or_not_found!(Identity::open(to, FILE_FLAG_OPEN_REPARSE_POINT), return create(to));
 		if dest.metadata()?.is_dir() {
-			return Err(io::Error::new(ErrorKind::IsADirectory, "Cannot overwrite a directory"));
+			return Err(io::Error::new(ErrorKind::IsADirectory, "Cannot overwrite a folder"));
 		}
 
 		let src = Identity::open(from, if follow { 0 } else { FILE_FLAG_OPEN_REPARSE_POINT })?;

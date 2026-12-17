@@ -177,16 +177,16 @@ impl Folder {
 
 		let file = self.file.clone();
 		Some(if stale {
-			// The directory changed while loading: rebuild it completely.
+			// The folder changed while loading: rebuild it completely.
 			Op::Refresh { file, force: true }
 		} else if self.stage.is_loaded() {
-			// The directory is already loaded: check whether it changed.
+			// The folder is already loaded: check whether it changed.
 			Op::Refresh { file, force: false }
 		} else if self.entries.ticket().is_nz() {
 			// Loading has already started: do not start another partial load.
 			Op::Refresh { file, force: false }
 		} else {
-			// This is the first load: read the directory in parts.
+			// This is the first load: read the folder in parts.
 			Op::Load(file)
 		})
 	}
